@@ -5,6 +5,14 @@ import dns.resolver
 import requests
 
 app = FastAPI()
+@app.get("/")
+def home():
+    return {
+        "message": "SentinelMail Email Detector API",
+        "status": "Running Successfully",
+        "endpoint": "/api/verify",
+        "documentation": "/docs"
+    }
 
 # Enable CORS so our HTML frontend can communicate with this backend
 app.add_middleware(
